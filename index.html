@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Literary Elements Explorer | Form Four Literature Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e6 0%, #fff4e8 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            color: #2c2418;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 245, 0.85);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(1px);
+            overflow: hidden;
+            border: 1px solid #f0e0c0;
+        }
+
+        /* header section */
+        .hero {
+            background: #2e3b2c;
+            background-image: radial-gradient(circle at 10% 20%, rgba(70, 90, 60, 0.6) 0%, #1e2a1c 90%);
+            padding: 2.2rem 2rem;
+            color: #fef7e0;
+            border-bottom: 6px solid #dba452;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            text-shadow: 3px 3px 0 #1f2a1b;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+            opacity: 0.92;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dba452;
+            color: #2c2418;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* navigation tabs (genre filter) */
+        .genre-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            background: #fff6ea;
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #eeddbb;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: #f0e3d0;
+            color: #4a3a28;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn.active {
+            background: #2e3b2c;
+            color: #ffefcf;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 1px solid #c8a75c;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e7d7bd;
+            transform: translateY(-2px);
+        }
+
+        /* main content grid: cards for literary elements */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.8rem;
+            padding: 2rem 2rem;
+        }
+
+        /* card styling */
+        .element-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.25s ease-in-out;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f5e5cf;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .element-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+            border-color: #dba452;
+        }
+
+        .card-header {
+            background: #fdf3e0;
+            padding: 1rem 1.4rem;
+            border-bottom: 3px solid #e9cfa2;
+        }
+
+        .element-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #3a2c1c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .element-icon {
+            font-size: 1.8rem;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            background: #e0cfb0;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-top: 0.5rem;
+            color: #2c3a1f;
+        }
+
+        .card-body {
+            padding: 1.2rem 1.4rem;
+            flex-grow: 1;
+        }
+
+        .definition {
+            font-size: 0.95rem;
+            color: #2f2a24;
+            margin-bottom: 1rem;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        .example-box {
+            background: #faf4ea;
+            border-left: 4px solid #dba452;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            margin: 0.8rem 0;
+        }
+
+        .example-label {
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a57c3c;
+            margin-bottom: 0.3rem;
+        }
+
+        .example-text {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #3b3429;
+        }
+
+        .literary-device {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            background: #f2ece1;
+            border-radius: 12px;
+            padding: 0.5rem 0.8rem;
+        }
+
+        .device-label {
+            font-weight: bold;
+            color: #6b4c2c;
+        }
+
+        hr {
+            margin: 0.6rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #eeddbb, transparent);
+        }
+
+        .footer {
+            background: #e6d9c6;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            color: #4a3e30;
+            border-top: 1px solid #dcccaa;
+            font-family: monospace;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .elements-grid {
+                padding: 1.2rem;
+                gap: 1.2rem;
+            }
+            .element-name {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Empty state / no results */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            background: #faf1e2;
+            border-radius: 2rem;
+            font-size: 1.2rem;
+            color: #6b5a44;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📖 Literature Elements Explorer</h1>
+        <p>Essential guide for Form Four students — master prose, poetry & drama</p>
+        <div class="badge">🎓 KCSE / Cambridge / NECTA aligned</div>
+    </div>
+
+    <div class="genre-nav">
+        <button class="tab-btn active" data-filter="all">✨ All Elements</button>
+        <button class="tab-btn" data-filter="prose">📘 Prose (Novel & Short Story)</button>
+        <button class="tab-btn" data-filter="poetry">🎭 Poetry</button>
+        <button class="tab-btn" data-filter="drama">🎬 Drama & Plays</button>
+    </div>
+
+    <div class="elements-grid" id="elementsContainer">
+        <!-- dynamic cards injected via JS -->
+    </div>
+    <div class="footer">
+        📚 Literary Devices & Structures | Form Four Literature Syllabus | Explore, Analyze, Excel
+    </div>
+</div>
+
+<script>
+    // ---------- MASTER DATA: Literature Elements for Form Four ----------
+    const literatureElements = [
+        // PROSE elements
+        { id: 1, name: "Plot", icon: "📊", genre: "prose", definition: "The sequence of events that make up a story — exposition, rising action, climax, falling action, and resolution.", example: "In 'The River Between', the plot follows the conflict between tradition and Christianity, building to the climax of the circumcision controversy.", deviceNote: "Linear vs non-linear; flashback structures." },
+        { id: 2, name: "Characterization", icon: "👤", genre: "prose", definition: "The methods an author uses to develop characters (direct description, actions, dialogue, thoughts).", example: "Wanjiku in 'A Grain of Wheat' is portrayed through her resilience and internal monologues, revealing her complex motivations.", deviceNote: "Flat, round, static, dynamic characters." },
+        { id: 3, name: "Setting", icon: "🌍", genre: "prose", definition: "Time, place, and social environment in which the story takes place; influences mood and theme.", example: "Ngũgĩ's 'Weep Not, Child' set during Kenya's Mau Mau uprising — the setting shapes identity, fear and hope.", deviceNote: "Historical context often mirrors conflict." },
+        { id: 4, name: "Theme", icon: "🎯", genre: "prose", definition: "Central idea or underlying message about life or human nature.", example: "Betrayal, colonialism, love, and sacrifice in 'The Old Man and the Medal' by Ferdinand Oyono.", deviceNote: "Universal vs specific themes." },
+        { id: 5, name: "Point of View", icon: "👁️", genre: "prose", definition: "Perspective from which the story is told (first-person, third-person limited, omniscient).", example: "In 'The Pearl', the omniscient narrator reveals both Kino's thoughts and the doctor’s greed.", deviceNote: "Reliability of narrator matters." },
+        { id: 6, name: "Conflict", icon: "⚔️", genre: "prose", definition: "Struggle between opposing forces (internal or external) that drives the narrative.", example: "Man vs nature in 'The Old Man and the Sea'; man vs society in 'Native Son'.", deviceNote: "Person vs self, person vs person, person vs society." },
+        // POETRY elements
+        { id: 7, name: "Imagery", icon: "🌅", genre: "poetry", definition: "Vivid descriptive language that appeals to senses (sight, sound, touch, taste, smell).", example: "'The sun was bleeding through the broken clouds' — creates visual of sorrow and conflict.", deviceNote: "Visual, auditory, olfactory imagery." },
+        { id: 8, name: "Meter & Rhythm", icon: "🥁", genre: "poetry", definition: "Pattern of stressed and unstressed syllables; musical quality of verse.", example: "Iambic pentameter in Shakespeare’s sonnets: 'Shall I compare thee to a summer’s day?'", deviceNote: "Free verse vs formal metrical patterns." },
+        { id: 9, name: "Rhyme Scheme", icon: "🔁", genre: "poetry", definition: "Ordered pattern of rhymes at the ends of lines (e.g., ABAB, AABB).", example: "In 'The Road Not Taken' by Frost: 'Two roads diverged in a yellow wood (A) / And sorry I could not travel both (B)' — ABAAB pattern.", deviceNote: "Internal rhyme, slant rhyme also exist." },
+        { id: 10, name: "Figurative Language", icon: "🎨", genre: "poetry", definition: "Using similes, metaphors, personification to express ideas beyond literal meaning.", example: "Metaphor: 'Hope is the thing with feathers' by Emily Dickinson.", deviceNote: "Simile, metaphor, hyperbole, apostrophe." },
+        { id: 11, name: "Tone & Mood", icon: "🎭", genre: "poetry", definition: "Tone: author's attitude; Mood: emotion the reader feels.", example: "Sylvia Plath's 'Daddy' — angry, bitter tone evokes distress and intensity.", deviceNote: "Irony, sarcasm, reverence." },
+        { id: 12, name: "Symbolism", icon: "🕊️", genre: "poetry", definition: "Using objects, colors, or elements to represent abstract ideas.", example: "A 'dove' symbolizes peace; 'caged bird' represents oppression in Maya Angelou's poem.", deviceNote: "Cultural symbols differ regionally." },
+        // DRAMA elements
+        { id: 13, name: "Dialogue", icon: "💬", genre: "drama", definition: "Conversation between characters that reveals personality, advances plot and creates tension.", example: "In Arthur Miller's 'The Crucible', Proctor's fierce dialogue exposes hypocrisy in Salem.", deviceNote: "Subtext — what’s hidden beneath words." },
+        { id: 14, name: "Stage Directions", icon: "🎬", genre: "drama", definition: "Instructions in the script indicating movement, tone, lighting, or setting for the performance.", example: "In 'Betrayal in the City', stage directions like 'Kafira enters limping' convey political injury.", deviceNote: "Enhances non-verbal meaning." },
+        { id: 15, name: "Dramatic Irony", icon: "🎭⚠️", genre: "drama", definition: "Audience knows more than the characters, creating tension or humor.", example: "In 'Oedipus Rex', audience knows Oedipus killed Laius — tragic irony unfolds.", deviceNote: "Powerful in tragedy and thriller." },
+        { id: 16, name: "Soliloquy", icon: "🗣️", genre: "drama", definition: "Character speaks thoughts aloud while alone, revealing inner conflict.", example: "Hamlet's 'To be, or not to be' — existential crisis voiced directly.", deviceNote: "Illuminates motivation and dilemmas." },
+        { id: 17, name: "Tragic Hero", icon: "🎭⚡", genre: "drama", definition: "Noble protagonist with a fatal flaw (hamartia) leading to downfall.", example: "Willy Loman in 'Death of a Salesman' as a modern tragic hero.", deviceNote: "Aristotelian model: catharsis in audience." },
+        { id: 18, name: "Foil", icon: "🪞", genre: "drama", definition: "Character who contrasts with another to highlight particular qualities.", example: "In 'The Lion and the Jewel', Lakunle's modern ideals foil Baroka's traditionalism.", deviceNote: "Sharpens central conflict." },
+        // Additional essential for complete coverage — mix of prose/poetry/drama
+        { id: 19, name: "Allusion", icon: "📜", genre: "poetry", definition: "Reference to a famous person, event, or literary work outside the text.", example: "'He was a real Romeo with the ladies' — alluding to Shakespeare's Romeo.", deviceNote: "Biblical/mythological allusions common." },
+        { id: 20, name: "Flashback", icon: "⏪", genre: "prose", definition: "Interruption of chronological sequence to show past events.", example: "In 'A Doll's House', Nora recalls past loan secret — changes our view of her.", deviceNote: "Reveals motivations or backstory." },
+        { id: 21, name: "Foreshadowing", icon: "🔮", genre: "prose", definition: "Hints or clues about future events in the narrative.", example: "In 'Things Fall Apart', the locusts foreshadow colonial invasion.", deviceNote: "Builds suspense and coherence." },
+        { id: 22, name: "Monologue", icon: "🎙️", genre: "drama", definition: "Extended speech by a single character (often with others on stage).", example: "John Proctor's speech before his execution in 'The Crucible'.", deviceNote: "Differs from soliloquy (audience presence)." },
+        { id: 23, name: "Irony (Verbal/Situational)", icon: "🔄", genre: "prose", definition: "Contrast between expectation and reality; verbal irony = sarcasm, situational = unexpected outcome.", example: "In 'The Lottery', the cheerful town setting masks a brutal stoning — situational irony.", deviceNote: "Dramatic irony listed under drama but works across genres." },
+        { id: 24, name: "Repetition", icon: "🔁", genre: "poetry", definition: "Repeating words, sounds, or phrases for emphasis and rhythmic effect.", example: "In 'I Know Why the Caged Bird Sings', repetition of 'caged bird' emphasizes oppression.", deviceNote: "Anaphora, epistrophe, refrain." }
+    ];
+
+    // Filter function 
+    function filterElements(activeGenre) {
+        let filtered = [];
+        if (activeGenre === 'all') {
+            filtered = literatureElements;
+        } else {
+            filtered = literatureElements.filter(el => el.genre === activeGenre);
+        }
+        renderCards(filtered);
+        highlightActiveTab(activeGenre);
+    }
+
+    function renderCards(elementsArray) {
+        const container = document.getElementById('elementsContainer');
+        if (!elementsArray.length) {
+            container.innerHTML = `<div class="no-results">📭 No literary elements found for this genre. Try selecting "All Elements" to explore everything! 🌟</div>`;
+            return;
+        }
+
+        let cardsHTML = '';
+        for (let elem of elementsArray) {
+            // Genre label display friendly
+            let genreDisplay = '';
+            if (elem.genre === 'prose') genreDisplay = '📘 Prose';
+            else if (elem.genre === 'poetry') genreDisplay = '🎭 Poetry';
+            else if (elem.genre === 'drama') genreDisplay = '🎬 Drama';
+            
+            cardsHTML += `
+                <div class="element-card">
+                    <div class="card-header">
+                        <div class="element-name">
+                            <span class="element-icon">${elem.icon}</span>
+                            <span>${elem.name}</span>
+                        </div>
+                        <div class="genre-tag">${genreDisplay}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="definition">📌 ${elem.definition}</div>
+                        <div class="example-box">
+                            <div class="example-label">✨ LITERARY EXAMPLE</div>
+                            <div class="example-text">“${elem.example}”</div>
+                        </div>
+                        <div class="literary-device">
+                            <span class="device-label">🔍 Quick insight / device note:</span> ${elem.deviceNote}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = cardsHTML;
+    }
+
+    function highlightActiveTab(activeGenre) {
+        const allTabs = document.querySelectorAll('.tab-btn');
+        allTabs.forEach(tab => {
+            const filterVal = tab.getAttribute('data-filter');
+            if (filterVal === activeGenre) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+    }
+
+    // attach event listeners to tabs
+    function initTabs() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const filterValue = tab.getAttribute('data-filter');
+                filterElements(filterValue);
+            });
+        });
+    }
+
+    // initial load: show all elements
+    filterElements('all');
+    initTabs();
+
+    // optional: add small interactive tooltip / better mobile handling, no extra library needed.
+    // Additional robust touch for modern students: add a simple 'share' effect (just for fun)
+    const containerGrid = document.getElementById('elementsContainer');
+    if (containerGrid) {
+        containerGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.element-card');
+            if (card && window.innerWidth < 700) {
+                // tiny ripple effect for tactile feedback
+                card.style.transition = 'transform 0.05s';
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => { card.style.transform = ''; }, 120);
+            }
+        });
+    }
+</script>
+</body>
+</html>
